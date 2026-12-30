@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --color-paper: #f7f4ef;
+  --color-sand: #ece6dc;
+  --color-ink: #1c1917;
+  --color-clay-500: #b0644d;
+  --color-clay-600: #9a4f3c;
+  --color-clay-700: #7f3f2f;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ink; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10; }
+  .input { @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink disabled:bg-stone-100; }
+  /* Dropdowns: our own chevron, vertically centred with room on the right, the same in every browser */
+  select.input {
+    @apply cursor-pointer appearance-none truncate pr-10 leading-5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+  }
+  select.input.rounded-full { @apply py-2 pl-4 pr-11; background-position: right 1rem center; }   /* same height as the pills beside it */
+  select.input:disabled { @apply cursor-not-allowed; }
+  select.input::-ms-expand { display: none; }
+  .label { @apply mb-1 block text-sm font-medium text-stone-700; }
+  .card { @apply rounded-xl border border-stone-200 bg-white; }
+  .th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-stone-500; }
+  .td { @apply px-3 py-2.5 align-middle; }
+}
+
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-slide-in { animation: slide-in .25s ease-out; }
+.animate-fade-in { animation: fade-in .2s ease-out; }
+
+/* Home slider: the bar under the current slide fills up until the next one */
+@keyframes slider-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes slider-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.slider-progress { animation: slider-progress var(--slide-ms, 6000ms) linear forwards; transform-origin: left; }
+.slider-zoom { animation: slider-zoom 7s ease-out forwards; }
+@keyframes slider-rise { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+.slider-rise { animation: slider-rise 0.9s 0.2s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .slider-progress, .slider-zoom, .slider-rise { animation: none; } .slider-progress { transform: scaleX(1); } }
