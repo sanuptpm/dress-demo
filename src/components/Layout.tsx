@@ -43,22 +43,22 @@ function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200/70 bg-paper/90 backdrop-blur">
       {store?.announcement && <div className="bg-ink px-4 py-2 text-center text-xs tracking-wide text-stone-100">{store.announcement}</div>}
-      <div className="container-x flex h-16 items-center gap-4">
-        <button type="button" className="-ml-2 rounded-full p-2 md:hidden" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>
+      <div className="container-x flex h-16 items-center gap-1 sm:gap-4">
+        <button type="button" className="-ml-2 shrink-0 rounded-full p-2 md:hidden" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>
           <Icon name={menu ? 'close' : 'menu'} />
         </button>
-        <Link to="/" className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{store?.store_name || ' '}</Link>
+        <Link to="/" className="min-w-0 truncate font-display text-xl font-semibold tracking-tight sm:text-2xl">{store?.store_name || ' '}</Link>
         <nav className="ml-8 hidden items-center gap-7 md:flex">
           {NAV.map((n) => <Link key={n.to} to={n.to} className={link(n)} aria-current={isActive(n) ? 'page' : undefined}>{n.label}</Link>)}
         </nav>
-        <Link to="/account/wishlist" className="relative ml-auto rounded-full p-2 hover:bg-sand" aria-label={`Wishlist${saved ? `, ${saved} saved` : ''}`} title="Wishlist">
+        <Link to="/account/wishlist" className="relative ml-auto shrink-0 rounded-full p-2 hover:bg-sand" aria-label={`Wishlist${saved ? `, ${saved} saved` : ''}`} title="Wishlist">
           <Icon name="heart" className="h-6 w-6" />
           {saved > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[11px] font-semibold text-white">{saved}</span>}
         </Link>
-        <Link to={token ? '/account' : '/account/login'} className="rounded-full p-2 hover:bg-sand" aria-label={token ? 'My account' : 'Sign in'} title={token ? 'My account' : 'Sign in'}>
+        <Link to={token ? '/account' : '/account/login'} className="shrink-0 rounded-full p-2 hover:bg-sand" aria-label={token ? 'My account' : 'Sign in'} title={token ? 'My account' : 'Sign in'}>
           <Icon name="user" className="h-6 w-6" />
         </Link>
-        <button type="button" onClick={() => setOpen(true)} className="relative rounded-full p-2 hover:bg-sand" aria-label={`Bag, ${count} item${count === 1 ? '' : 's'}`}>
+        <button type="button" onClick={() => setOpen(true)} className="relative shrink-0 rounded-full p-2 hover:bg-sand" aria-label={`Bag, ${count} item${count === 1 ? '' : 's'}`}>
           <Icon name="bag" className="h-6 w-6" />
           {count > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-clay-600 px-1 text-[11px] font-semibold text-white">{count}</span>}
         </button>
