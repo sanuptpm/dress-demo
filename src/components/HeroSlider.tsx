@@ -30,7 +30,7 @@ function SmartLink({ to, className, children, ...rest }: SmartLinkProps) {
 const CTA = 'inline-flex h-12 items-center gap-2 rounded-full px-7 text-sm font-medium transition-colors'
 
 function Heading({ first, children }: { first: boolean; children: ReactNode }) {
-  const cls = 'font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl'
+  const cls = 'font-display text-[1.875rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl'
   return first ? <h1 className={cls}>{children}</h1> : <h2 className={cls}>{children}</h2>
 }
 
@@ -45,16 +45,19 @@ export function eyebrow(link: string | null | undefined): string {
 function BannerSlide({ s, first, active }: { s: SlideBanner; first: boolean; active: boolean }) {
   return (
     <>
-      <img src={s.image} alt="" className={`absolute inset-0 h-full w-full object-cover ${active ? 'slider-zoom' : ''}`} loading={first ? 'eager' : 'lazy'} />
+      {/* Banners are wide with the subject on the right. Narrow screens show that side in the top part, clear of the words */}
+      <div className="absolute inset-x-0 top-0 h-[56%] overflow-hidden max-lg:[mask-image:linear-gradient(to_bottom,black_70%,transparent)] lg:h-full">
+        <img src={s.image} alt="" className={`h-full w-full object-cover object-[96%_50%] ${active ? 'slider-zoom' : ''}`} loading={first ? 'eager' : 'lazy'} />
+      </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
-      <div className="container-x relative flex h-full flex-col justify-end pb-28 sm:pb-32">
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/50 via-transparent to-transparent lg:block" />
+      <div className="container-x relative flex h-full flex-col justify-end pb-24 sm:pb-32">
         <div className={`max-w-2xl ${active ? 'slider-rise' : ''}`}>
-          {eyebrow(s.link) && <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/75"><span className="h-px w-10 bg-white/60" />{eyebrow(s.link)}</p>}
+          {eyebrow(s.link) && <p className="mb-3 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/75 sm:mb-5 sm:text-xs sm:tracking-[0.3em]"><span className="h-px w-6 shrink-0 bg-white/60 sm:w-10" />{eyebrow(s.link)}</p>}
           {s.title && <Heading first={first}>{s.title}</Heading>}
-          {s.subtitle && <p className="mt-5 max-w-lg text-base text-white/85 sm:text-lg">{s.subtitle}</p>}
+          {s.subtitle && <p className="mt-3 max-w-lg text-[0.9375rem] leading-snug text-white/85 sm:mt-5 sm:text-lg">{s.subtitle}</p>}
           {s.button_label && s.link && (
-            <SmartLink to={s.link} className={`${CTA} mt-8 bg-white text-ink hover:bg-stone-200`}>{s.button_label}<Icon name="arrowRight" className="h-4 w-4" /></SmartLink>
+            <SmartLink to={s.link} className={`${CTA} mt-5 bg-white text-ink sm:mt-8 hover:bg-stone-200`}>{s.button_label}<Icon name="arrowRight" className="h-4 w-4" /></SmartLink>
           )}
         </div>
       </div>
